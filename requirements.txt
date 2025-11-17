@@ -1,0 +1,7 @@
+grpcio
+grpcio-tools
+requests
+pydantic
+pymongo
+python-dotenv
+pytest

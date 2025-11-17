@@ -1,0 +1,14 @@
+from pydantic import BaseModel, Field
+from datetime import datetime
+
+
+class WeatherModel(BaseModel):
+    city: str = Field(..., example="London")
+    temperature: float = Field(..., example=15.4)
+    description: str = Field(..., example="clear sky")
+    humidity: float = Field(..., example=70.0)
+    wind_speed: float = Field(..., example=4.5)
+
+
+class WeatherRecord(WeatherModel):
+    timestamp: datetime = Field(default_factory=datetime.utcnow)
