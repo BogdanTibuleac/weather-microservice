@@ -3,6 +3,7 @@ FROM python:3.11-slim
 
 # ---------- Working Directory ----------
 WORKDIR /app
+ENV PYTHONPATH="/app"
 
 # ---------- Dependencies ----------
 COPY requirements.txt .

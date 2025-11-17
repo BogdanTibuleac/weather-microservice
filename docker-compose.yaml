@@ -1,24 +1,33 @@
 services:
   weather_server:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: weather_grpc_server
-    command: python server/app.py
+    command: python -m server.app
     ports:
       - "50051:50051"
     env_file:
       - .env
+    volumes:
+      - ./server:/app/server
+      - ./logs:/app/logs
     depends_on:
       - weather_mongo
     restart: unless-stopped
 
   client:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: weather_grpc_client
     command: tail -f /dev/null
     stdin_open: true
     tty: true
     env_file:
       - .env
+    volumes:
+      - ./client:/app/client        # mount client code for testing
     depends_on:
       - weather_server
     restart: unless-stopped

@@ -1,9 +1,12 @@
 from pymongo import MongoClient
-from models import WeatherRecord
+from server.models import WeatherRecord
 from datetime import datetime
 import os
+import logging
 
-# Get connection parameters from environment or defaults
+logger = logging.getLogger(__name__)
+
+# Connection details
 MONGO_URI = os.getenv("MONGO_URI", "mongodb://weather_grpc_mongo:27017/")
 DB_NAME = os.getenv("MONGO_DB", "weather_db")
 
@@ -11,10 +14,26 @@ client = MongoClient(MONGO_URI)
 db = client[DB_NAME]
 collection = db["weather_data"]
 
+
 def save_weather(data: dict):
-    record = WeatherRecord(**data)
-    collection.insert_one(record.dict())
+    """Validate and insert a weather record into MongoDB."""
+    try:
+        record = WeatherRecord(**data)
+        result = collection.insert_one(record.model_dump())
+        logger.info(f"Inserted weather record for {record.city} (ID: {result.inserted_id})")
+    except Exception as e:
+        logger.exception(f"Failed to save weather record: {e}")
+
 
 def get_latest_records(limit: int = 10):
-    docs = collection.find({}, {"_id": 0}).sort("timestamp", -1).limit(limit)
-    return list(docs)
+    """Fetch the most recent weather records."""
+    try:
+        docs = (
+            collection.find({}, {"_id": 0})
+            .sort("timestamp", -1)
+            .limit(limit)
+        )
+        return list(docs)
+    except Exception as e:
+        logger.exception(f"Error fetching weather records: {e}")
+        return []
