@@ -3,7 +3,7 @@ import grpc
 import logging
 
 from server.log_config import setup_logging
-import weather_pb2_grpc
+from proto import weather_pb2_grpc
 from server.weather_service import WeatherServiceImpl
 
 
