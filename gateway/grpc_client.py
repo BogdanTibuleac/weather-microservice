@@ -8,7 +8,7 @@ from gateway.core.config import GRPC_SERVER_ADDRESS, GRPC_API_KEY
 from gateway.core.exceptions import NotFoundError, ServiceUnavailableError
 
 from server.models import WeatherRecord
-
+from constants import DEFAULT_RECORD_LIMIT
 
 def fetch_weather(city: str) -> WeatherRecord:
     """Fetch current weather from gRPC server and return a clean Pydantic model."""
@@ -28,7 +28,7 @@ def fetch_weather(city: str) -> WeatherRecord:
         raise ServiceUnavailableError(f"gRPC error: {e.details() or str(e)}")
 
 
-def fetch_history(city: str, limit: int = 10) -> list[WeatherRecord]:
+def fetch_history(city: str, limit: int = DEFAULT_RECORD_LIMIT) -> list[WeatherRecord]:
     """Fetch historical weather data as a list of clean Pydantic models."""
     try:
         with grpc.insecure_channel(GRPC_SERVER_ADDRESS) as channel:
