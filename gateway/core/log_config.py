@@ -18,17 +18,15 @@ LOGGING_CONFIG = {
             "level": "INFO",
         },
         "file": {
-            "class": "logging.handlers.RotatingFileHandler",
+            "class": "logging.FileHandler",  # simple, non-rotating file handler
             "formatter": "standard",
             "filename": "/app/logs/gateway.log",
-            "maxBytes": 5_000_000,
-            "backupCount": 2,
+            "encoding": "utf-8",
             "level": "DEBUG",
         },
     },
 
     "loggers": {
-        # Let Uvicorn handle access logs internally — no formatter override
         "uvicorn.access": {
             "handlers": ["console"],
             "level": "INFO",
@@ -39,7 +37,6 @@ LOGGING_CONFIG = {
             "level": "INFO",
             "propagate": False,
         },
-        # Application logger
         "gateway": {
             "handlers": ["console", "file"],
             "level": "DEBUG",

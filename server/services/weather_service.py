@@ -3,16 +3,17 @@ import logging
 import grpc
 
 from proto.weather_pb2 import HistoryRecord, HistoryResponse, WeatherResponse
-from server import api_client, auth, database
-from server.models import WeatherRecord
-
+from server.api import api_client
+from server.core import database
+from server.models.weather import WeatherRecord
+from server.services.auth_service import validate_api_key
 logger = logging.getLogger(__name__)
 
 
 class WeatherServiceImpl:
     def GetWeather(self, request, context):
         api_key = request.api_key
-        if not auth.validate_api_key(api_key):
+        if not validate_api_key(api_key):
             context.abort(grpc.StatusCode.PERMISSION_DENIED, "Invalid API key.")
 
         try:
@@ -28,7 +29,7 @@ class WeatherServiceImpl:
                 description=weather.description,
                 humidity=weather.humidity,
                 wind_speed=weather.wind_speed,
-                timestamp=record.timestamp.isoformat()  # include timestamp if added to proto
+                timestamp=record.timestamp.isoformat()
             )
 
         except ValueError as e:
@@ -46,24 +47,18 @@ class WeatherServiceImpl:
     def GetHistory(self, request, context):
         """Return recent weather records for a given city."""
         try:
-            # fetch the latest records from MongoDB
-            records = database.get_latest_records(limit=request.limit or 10)
-
-            # optionally filter by city
-            city_records = [
-                record for record in records if record.get("city", "").lower() == request.city.lower()
-            ]
+            records = database.get_latest_records(city=request.city, limit=request.limit)
 
             history = [
                 HistoryRecord(
-                    city=r["city"],
-                    temperature=r["temperature"],
-                    description=r["description"],
-                    humidity=r["humidity"],
-                    wind_speed=r["wind_speed"],
-                    timestamp=str(r["timestamp"]),
+                    city=record["city"],
+                    temperature=record["temperature"],
+                    description=record["description"],
+                    humidity=record["humidity"],
+                    wind_speed=record["wind_speed"],
+                    timestamp=str(record["timestamp"]),
                 )
-                for r in city_records
+                for record in records
             ]
 
             logger.info(f"Returned {len(history)} records for city={request.city}")
@@ -72,3 +67,4 @@ class WeatherServiceImpl:
         except Exception as e:
             logger.exception(f"Error fetching history for {request.city}: {e}")
             context.abort(grpc.StatusCode.INTERNAL, f"Database error: {e}")
+

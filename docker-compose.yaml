@@ -11,6 +11,8 @@ services:
       - "50051:50051"
     env_file:
       - .env
+    environment:
+      TZ: ${TIMEZONE}
     volumes:
       - ./server:/app/server
       - ./proto:/app/proto
@@ -30,6 +32,8 @@ services:
     tty: true
     env_file:
       - .env
+    environment:
+      - PYTHONPATH=/app
     volumes:
       - ./client:/app/client
     depends_on:

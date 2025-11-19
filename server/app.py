@@ -1,12 +1,12 @@
-import logging
 from concurrent import futures
+import logging
 
 import grpc
 
 from constants import GRPC_MAX_WORKERS
 from proto import weather_pb2_grpc
-from server.log_config import setup_logging
-from server.weather_service import WeatherServiceImpl
+from server.core.log_config import setup_logging
+from server.services.weather_service import WeatherServiceImpl
 
 # === Initialize logging once ===
 setup_logging()
