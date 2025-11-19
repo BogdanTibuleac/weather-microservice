@@ -3,7 +3,7 @@
 import grpc
 import warnings
 
-import weather_pb2 as weather__pb2
+from proto import weather_pb2 as weather__pb2
 
 GRPC_GENERATED_VERSION = '1.76.0'
 GRPC_VERSION = grpc.__version__
@@ -39,12 +39,23 @@ class WeatherServiceStub(object):
                 request_serializer=weather__pb2.WeatherRequest.SerializeToString,
                 response_deserializer=weather__pb2.WeatherResponse.FromString,
                 _registered_method=True)
+        self.GetHistory = channel.unary_unary(
+                '/weather.v1.WeatherService/GetHistory',
+                request_serializer=weather__pb2.HistoryRequest.SerializeToString,
+                response_deserializer=weather__pb2.HistoryResponse.FromString,
+                _registered_method=True)
 
 
 class WeatherServiceServicer(object):
     """Missing associated documentation comment in .proto file."""
 
     def GetWeather(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetHistory(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -57,6 +68,11 @@ def add_WeatherServiceServicer_to_server(servicer, server):
                     servicer.GetWeather,
                     request_deserializer=weather__pb2.WeatherRequest.FromString,
                     response_serializer=weather__pb2.WeatherResponse.SerializeToString,
+            ),
+            'GetHistory': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetHistory,
+                    request_deserializer=weather__pb2.HistoryRequest.FromString,
+                    response_serializer=weather__pb2.HistoryResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -86,6 +102,33 @@ class WeatherService(object):
             '/weather.v1.WeatherService/GetWeather',
             weather__pb2.WeatherRequest.SerializeToString,
             weather__pb2.WeatherResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetHistory(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/weather.v1.WeatherService/GetHistory',
+            weather__pb2.HistoryRequest.SerializeToString,
+            weather__pb2.HistoryResponse.FromString,
             options,
             channel_credentials,
             insecure,

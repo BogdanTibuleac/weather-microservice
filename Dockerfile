@@ -13,4 +13,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # ---------- Default Command ----------
-CMD ["python", "server/app.py"]
+CMD ["python", "-m", "server.app"]

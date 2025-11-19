@@ -1,11 +1,11 @@
 from concurrent import futures
-import grpc
 import logging
 
-from server.log_config import setup_logging
-import weather_pb2_grpc
-from server.weather_service import WeatherServiceImpl
+import grpc
 
+from proto import weather_pb2_grpc
+from server.log_config import setup_logging
+from server.weather_service import WeatherServiceImpl
 
 # === Initialize logging once ===
 setup_logging()

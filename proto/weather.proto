@@ -13,8 +13,28 @@ message WeatherResponse {
   string description = 3;
   double humidity = 4;
   double wind_speed = 5;
+  string timestamp = 6;
+}
+
+message HistoryRequest {
+  string city = 1;
+  int32 limit = 2;
+}
+
+message HistoryRecord {
+  string city = 1;
+  double temperature = 2;
+  string description = 3;
+  double humidity = 4;
+  double wind_speed = 5;
+  string timestamp = 6;
+}
+
+message HistoryResponse {
+  repeated HistoryRecord records = 1;
 }
 
 service WeatherService {
   rpc GetWeather (WeatherRequest) returns (WeatherResponse);
+  rpc GetHistory (HistoryRequest) returns (HistoryResponse);
 }

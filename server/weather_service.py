@@ -1,7 +1,9 @@
-import grpc
 import logging
-from server import api_client, database, auth
-from weather_pb2 import WeatherResponse
+
+import grpc
+
+from proto.weather_pb2 import HistoryRecord, HistoryResponse, WeatherResponse
+from server import api_client, auth, database
 from server.models import WeatherRecord
 
 logger = logging.getLogger(__name__)
@@ -26,6 +28,7 @@ class WeatherServiceImpl:
                 description=weather.description,
                 humidity=weather.humidity,
                 wind_speed=weather.wind_speed,
+                timestamp=record.timestamp.isoformat()  # include timestamp if added to proto
             )
 
         except ValueError as e:
@@ -39,3 +42,33 @@ class WeatherServiceImpl:
         except Exception as e:
             logger.exception(f"Unexpected server error for city {request.city}: {e}")
             context.abort(grpc.StatusCode.INTERNAL, f"Internal server error: {e}")
+
+    def GetHistory(self, request, context):
+        """Return recent weather records for a given city."""
+        try:
+            # fetch the latest records from MongoDB
+            records = database.get_latest_records(limit=request.limit or 10)
+
+            # optionally filter by city
+            city_records = [
+                record for record in records if record.get("city", "").lower() == request.city.lower()
+            ]
+
+            history = [
+                HistoryRecord(
+                    city=r["city"],
+                    temperature=r["temperature"],
+                    description=r["description"],
+                    humidity=r["humidity"],
+                    wind_speed=r["wind_speed"],
+                    timestamp=str(r["timestamp"]),
+                )
+                for r in city_records
+            ]
+
+            logger.info(f"Returned {len(history)} records for city={request.city}")
+            return HistoryResponse(records=history)
+
+        except Exception as e:
+            logger.exception(f"Error fetching history for {request.city}: {e}")
+            context.abort(grpc.StatusCode.INTERNAL, f"Database error: {e}")

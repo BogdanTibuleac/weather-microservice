@@ -1,8 +1,10 @@
-from pymongo import MongoClient
-from server.models import WeatherRecord
 from datetime import datetime
-import os
 import logging
+import os
+
+from pymongo import MongoClient
+
+from server.models import WeatherRecord
 
 logger = logging.getLogger(__name__)
 

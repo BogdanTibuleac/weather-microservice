@@ -2,7 +2,7 @@ import os
 import sys
 import grpc
 from server.models import WeatherModel
-from server import weather_pb2, weather_pb2_grpc
+from proto import weather_pb2, weather_pb2_grpc
 
 
 def main():
