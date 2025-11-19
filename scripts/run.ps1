@@ -1,7 +1,8 @@
 Param(
     [switch]$Rebuild,
     [switch]$Start,
-    [switch]$NoCache
+    [switch]$NoCache,
+    [switch]$AppOnly
 )
 
 Set-StrictMode -Version Latest
@@ -39,12 +40,21 @@ function Generate-ProtoFiles {
 try {
     if ($Rebuild) {
         Write-Host "Rebuilding containers..."
-        Invoke-Expression "$composeCmd down -v --remove-orphans"
+        Invoke-Expression "$composeCmd down --remove-orphans"
         $buildCmd = "$composeCmd build"
         if ($NoCache) { $buildCmd += " --no-cache" }
         Invoke-Expression $buildCmd
         Generate-ProtoFiles
         Invoke-Expression "$composeCmd up -d"
+    }
+    elseif ($AppOnly) {
+        Write-Host "Rebuilding only app containers (keeping Mongo running)..."
+        docker compose stop weather_server gateway
+        $buildCmd = "$composeCmd build weather_server gateway"
+        if ($NoCache) { $buildCmd += " --no-cache" }
+        Invoke-Expression $buildCmd
+        Generate-ProtoFiles
+        docker compose up -d weather_server gateway
     }
     elseif ($Start) {
         Write-Host "Starting containers..."

@@ -1,6 +1,8 @@
 from fastapi import APIRouter
+
+from constants import DEFAULT_RECORD_LIMIT
+from gateway.grpc_client import fetch_history, fetch_weather
 from server.models import WeatherRecord
-from gateway.grpc_client import fetch_weather, fetch_history
 
 router = APIRouter(prefix="/weather", tags=["Weather"])
 
@@ -9,5 +11,5 @@ def get_weather(city: str):
     return fetch_weather(city)
 
 @router.get("/history/{city}")
-def get_history(city: str, limit: int = 10):
+def get_history(city: str, limit: int = DEFAULT_RECORD_LIMIT):
     return fetch_history(city, limit)
