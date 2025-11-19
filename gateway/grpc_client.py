@@ -1,9 +1,13 @@
 import grpc
+
 from google.protobuf.json_format import MessageToDict
+
 from proto import weather_pb2, weather_pb2_grpc
+
 from gateway.core.config import GRPC_SERVER_ADDRESS, GRPC_API_KEY
-from server.models import WeatherRecord
 from gateway.core.exceptions import NotFoundError, ServiceUnavailableError
+
+from server.models import WeatherRecord
 
 
 def fetch_weather(city: str) -> WeatherRecord:
@@ -33,8 +37,8 @@ def fetch_history(city: str, limit: int = 10) -> list[WeatherRecord]:
             res = stub.GetHistory(req)
 
             records = [
-                WeatherRecord(**MessageToDict(r, preserving_proto_field_name=True))
-                for r in res.records
+                WeatherRecord(**MessageToDict(record, preserving_proto_field_name=True))
+                for record in res.records
             ]
 
             return records

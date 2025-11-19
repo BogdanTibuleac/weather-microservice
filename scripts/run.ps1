@@ -21,7 +21,7 @@ else {
     Write-Warning ".env file not found. Using defaults."
 }
 
-$composeCmd = "docker compose --project-name weather_grpc"
+$composeCmd = "docker compose -f docker-compose.yaml"
 
 function Generate-ProtoFiles {
     Write-Host "Generating gRPC stubs in proto/ folder..."

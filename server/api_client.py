@@ -1,7 +1,8 @@
 import os
-import requests
-from server.models import WeatherModel
 
+import requests
+
+from server.models import WeatherModel
 
 OPENWEATHERMAP_URL = os.getenv("OPENWEATHERMAP_URL")
 

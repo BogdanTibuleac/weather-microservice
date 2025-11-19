@@ -1,5 +1,5 @@
 fastapi
-uvicorn
+isort
 grpcio
 grpcio-tools
 requests
@@ -7,3 +7,5 @@ pydantic
 pymongo
 python-dotenv
 pytest
+uvicorn
+

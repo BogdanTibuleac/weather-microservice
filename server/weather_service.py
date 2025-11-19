@@ -1,7 +1,9 @@
-import grpc
 import logging
-from server import api_client, database, auth
-from proto.weather_pb2 import WeatherResponse, HistoryResponse, HistoryRecord
+
+import grpc
+
+from proto.weather_pb2 import HistoryRecord, HistoryResponse, WeatherResponse
+from server import api_client, auth, database
 from server.models import WeatherRecord
 
 logger = logging.getLogger(__name__)
@@ -49,7 +51,7 @@ class WeatherServiceImpl:
 
             # optionally filter by city
             city_records = [
-                r for r in records if r.get("city", "").lower() == request.city.lower()
+                record for record in records if record.get("city", "").lower() == request.city.lower()
             ]
 
             history = [

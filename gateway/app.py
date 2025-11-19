@@ -1,9 +1,12 @@
+import logging
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
 from gateway.api.routes_weather import router as weather_router
 from gateway.core.exceptions import register_exception_handlers
 from gateway.core.log_config import setup_logging
-import logging
+
 
 setup_logging()
 logger = logging.getLogger("gateway")
