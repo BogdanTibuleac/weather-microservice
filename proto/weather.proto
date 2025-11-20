@@ -34,7 +34,18 @@ message HistoryResponse {
   repeated HistoryRecord records = 1;
 }
 
+message FilterRequest {
+  string city = 1;
+  string start_time = 2; // ISO 8601 (e.g., "2025-11-20T09:00:00Z")
+  string end_time = 3;   // ISO 8601 (e.g., "2025-11-20T12:00:00Z")
+}
+
+message FilterResponse {
+  repeated HistoryRecord records = 1;
+}
+
 service WeatherService {
   rpc GetWeather (WeatherRequest) returns (WeatherResponse);
   rpc GetHistory (HistoryRequest) returns (HistoryResponse);
+  rpc GetFilteredHistory (FilterRequest) returns (FilterResponse); // ← new RPC
 }
