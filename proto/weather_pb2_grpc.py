@@ -44,6 +44,11 @@ class WeatherServiceStub(object):
                 request_serializer=weather__pb2.HistoryRequest.SerializeToString,
                 response_deserializer=weather__pb2.HistoryResponse.FromString,
                 _registered_method=True)
+        self.GetFilteredHistory = channel.unary_unary(
+                '/weather.v1.WeatherService/GetFilteredHistory',
+                request_serializer=weather__pb2.FilterRequest.SerializeToString,
+                response_deserializer=weather__pb2.FilterResponse.FromString,
+                _registered_method=True)
 
 
 class WeatherServiceServicer(object):
@@ -61,6 +66,13 @@ class WeatherServiceServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def GetFilteredHistory(self, request, context):
+        """← new RPC
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_WeatherServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -73,6 +85,11 @@ def add_WeatherServiceServicer_to_server(servicer, server):
                     servicer.GetHistory,
                     request_deserializer=weather__pb2.HistoryRequest.FromString,
                     response_serializer=weather__pb2.HistoryResponse.SerializeToString,
+            ),
+            'GetFilteredHistory': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetFilteredHistory,
+                    request_deserializer=weather__pb2.FilterRequest.FromString,
+                    response_serializer=weather__pb2.FilterResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -129,6 +146,33 @@ class WeatherService(object):
             '/weather.v1.WeatherService/GetHistory',
             weather__pb2.HistoryRequest.SerializeToString,
             weather__pb2.HistoryResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetFilteredHistory(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/weather.v1.WeatherService/GetFilteredHistory',
+            weather__pb2.FilterRequest.SerializeToString,
+            weather__pb2.FilterResponse.FromString,
             options,
             channel_credentials,
             insecure,

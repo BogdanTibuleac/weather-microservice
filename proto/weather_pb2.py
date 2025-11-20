@@ -24,7 +24,7 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\rweather.proto\x12\nweather.v1\"/\n\x0eWeatherRequest\x12\x0c\n\x04\x63ity\x18\x01 \x01(\t\x12\x0f\n\x07\x61pi_key\x18\x02 \x01(\t\"\x82\x01\n\x0fWeatherResponse\x12\x0c\n\x04\x63ity\x18\x01 \x01(\t\x12\x13\n\x0btemperature\x18\x02 \x01(\x01\x12\x13\n\x0b\x64\x65scription\x18\x03 \x01(\t\x12\x10\n\x08humidity\x18\x04 \x01(\x01\x12\x12\n\nwind_speed\x18\x05 \x01(\x01\x12\x11\n\ttimestamp\x18\x06 \x01(\t\"-\n\x0eHistoryRequest\x12\x0c\n\x04\x63ity\x18\x01 \x01(\t\x12\r\n\x05limit\x18\x02 \x01(\x05\"\x80\x01\n\rHistoryRecord\x12\x0c\n\x04\x63ity\x18\x01 \x01(\t\x12\x13\n\x0btemperature\x18\x02 \x01(\x01\x12\x13\n\x0b\x64\x65scription\x18\x03 \x01(\t\x12\x10\n\x08humidity\x18\x04 \x01(\x01\x12\x12\n\nwind_speed\x18\x05 \x01(\x01\x12\x11\n\ttimestamp\x18\x06 \x01(\t\"=\n\x0fHistoryResponse\x12*\n\x07records\x18\x01 \x03(\x0b\x32\x19.weather.v1.HistoryRecord2\x9e\x01\n\x0eWeatherService\x12\x45\n\nGetWeather\x12\x1a.weather.v1.WeatherRequest\x1a\x1b.weather.v1.WeatherResponse\x12\x45\n\nGetHistory\x12\x1a.weather.v1.HistoryRequest\x1a\x1b.weather.v1.HistoryResponseb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\rweather.proto\x12\nweather.v1\"/\n\x0eWeatherRequest\x12\x0c\n\x04\x63ity\x18\x01 \x01(\t\x12\x0f\n\x07\x61pi_key\x18\x02 \x01(\t\"\x82\x01\n\x0fWeatherResponse\x12\x0c\n\x04\x63ity\x18\x01 \x01(\t\x12\x13\n\x0btemperature\x18\x02 \x01(\x01\x12\x13\n\x0b\x64\x65scription\x18\x03 \x01(\t\x12\x10\n\x08humidity\x18\x04 \x01(\x01\x12\x12\n\nwind_speed\x18\x05 \x01(\x01\x12\x11\n\ttimestamp\x18\x06 \x01(\t\"-\n\x0eHistoryRequest\x12\x0c\n\x04\x63ity\x18\x01 \x01(\t\x12\r\n\x05limit\x18\x02 \x01(\x05\"\x80\x01\n\rHistoryRecord\x12\x0c\n\x04\x63ity\x18\x01 \x01(\t\x12\x13\n\x0btemperature\x18\x02 \x01(\x01\x12\x13\n\x0b\x64\x65scription\x18\x03 \x01(\t\x12\x10\n\x08humidity\x18\x04 \x01(\x01\x12\x12\n\nwind_speed\x18\x05 \x01(\x01\x12\x11\n\ttimestamp\x18\x06 \x01(\t\"=\n\x0fHistoryResponse\x12*\n\x07records\x18\x01 \x03(\x0b\x32\x19.weather.v1.HistoryRecord\"C\n\rFilterRequest\x12\x0c\n\x04\x63ity\x18\x01 \x01(\t\x12\x12\n\nstart_time\x18\x02 \x01(\t\x12\x10\n\x08\x65nd_time\x18\x03 \x01(\t\"<\n\x0e\x46ilterResponse\x12*\n\x07records\x18\x01 \x03(\x0b\x32\x19.weather.v1.HistoryRecord2\xeb\x01\n\x0eWeatherService\x12\x45\n\nGetWeather\x12\x1a.weather.v1.WeatherRequest\x1a\x1b.weather.v1.WeatherResponse\x12\x45\n\nGetHistory\x12\x1a.weather.v1.HistoryRequest\x1a\x1b.weather.v1.HistoryResponse\x12K\n\x12GetFilteredHistory\x12\x19.weather.v1.FilterRequest\x1a\x1a.weather.v1.FilterResponseb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -41,6 +41,10 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_HISTORYRECORD']._serialized_end=387
   _globals['_HISTORYRESPONSE']._serialized_start=389
   _globals['_HISTORYRESPONSE']._serialized_end=450
-  _globals['_WEATHERSERVICE']._serialized_start=453
-  _globals['_WEATHERSERVICE']._serialized_end=611
+  _globals['_FILTERREQUEST']._serialized_start=452
+  _globals['_FILTERREQUEST']._serialized_end=519
+  _globals['_FILTERRESPONSE']._serialized_start=521
+  _globals['_FILTERRESPONSE']._serialized_end=581
+  _globals['_WEATHERSERVICE']._serialized_start=584
+  _globals['_WEATHERSERVICE']._serialized_end=819
 # @@protoc_insertion_point(module_scope)
