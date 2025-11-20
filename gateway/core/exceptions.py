@@ -1,6 +1,7 @@
 from fastapi import Request, status
 from fastapi.responses import JSONResponse
 
+
 class ServiceUnavailableError(Exception):
     def __init__(self, message: str):
         self.message = message

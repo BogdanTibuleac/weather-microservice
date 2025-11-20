@@ -1,6 +1,12 @@
+import os
 from datetime import datetime
-
+from zoneinfo import ZoneInfo
+from dotenv import load_dotenv
 from pydantic import BaseModel, Field
+
+load_dotenv()
+
+TIMEZONE = os.getenv("TIMEZONE", "UTC")  # Default to UTC if not set
 
 
 class WeatherModel(BaseModel):
@@ -12,4 +18,6 @@ class WeatherModel(BaseModel):
 
 
 class WeatherRecord(WeatherModel):
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    timestamp: datetime = Field(
+        default_factory=lambda: datetime.now(ZoneInfo(TIMEZONE))
+    )

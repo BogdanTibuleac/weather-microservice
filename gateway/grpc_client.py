@@ -1,14 +1,12 @@
+from google.protobuf.json_format import MessageToDict
 import grpc
 
-from google.protobuf.json_format import MessageToDict
-
-from proto import weather_pb2, weather_pb2_grpc
-
-from gateway.core.config import GRPC_SERVER_ADDRESS, GRPC_API_KEY
-from gateway.core.exceptions import NotFoundError, ServiceUnavailableError
-
-from server.models import WeatherRecord
 from constants import DEFAULT_RECORD_LIMIT
+from gateway.core.config import GRPC_API_KEY, GRPC_SERVER_ADDRESS
+from gateway.core.exceptions import NotFoundError, ServiceUnavailableError
+from proto import weather_pb2, weather_pb2_grpc
+from server.models.weather import WeatherRecord
+
 
 def fetch_weather(city: str) -> WeatherRecord:
     """Fetch current weather from gRPC server and return a clean Pydantic model."""

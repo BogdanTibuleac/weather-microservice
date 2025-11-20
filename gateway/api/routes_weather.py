@@ -2,7 +2,7 @@ from fastapi import APIRouter
 
 from constants import DEFAULT_RECORD_LIMIT
 from gateway.grpc_client import fetch_history, fetch_weather
-from server.models import WeatherRecord
+from server.models.weather import WeatherRecord
 
 router = APIRouter(prefix="/weather", tags=["Weather"])
 

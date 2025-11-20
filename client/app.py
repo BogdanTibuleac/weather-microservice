@@ -1,7 +1,7 @@
 import os
 import sys
 import grpc
-from server.models import WeatherModel
+from server.models.weather import WeatherModel
 from proto import weather_pb2, weather_pb2_grpc
 
 
