@@ -1,6 +1,7 @@
-import os
 from datetime import datetime
+import os
 from zoneinfo import ZoneInfo
+
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
@@ -10,11 +11,11 @@ TIMEZONE = os.getenv("TIMEZONE", "UTC")  # Default to UTC if not set
 
 
 class WeatherModel(BaseModel):
-    city: str = Field(..., example="London")
-    temperature: float = Field(..., example=15.4)
-    description: str = Field(..., example="clear sky")
-    humidity: float = Field(..., example=70.0)
-    wind_speed: float = Field(..., example=4.5)
+    city: str = Field(..., json_schema_extra={"example": "London"})
+    temperature: float = Field(..., json_schema_extra={"example": 15.4})
+    description: str = Field(..., json_schema_extra={"example": "clear sky"})
+    humidity: float = Field(..., json_schema_extra={"example": 70.0})
+    wind_speed: float = Field(..., json_schema_extra={"example": 4.5})
 
 
 class WeatherRecord(WeatherModel):

@@ -18,7 +18,7 @@ LOGGING_CONFIG = {
             "level": "INFO",
         },
         "file": {
-            "class": "logging.FileHandler",  # simple, non-rotating file handler
+            "class": "logging.FileHandler",
             "formatter": "standard",
             "filename": "/app/logs/gateway.log",
             "encoding": "utf-8",

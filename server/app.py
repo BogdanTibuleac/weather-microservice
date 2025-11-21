@@ -15,10 +15,8 @@ logger = logging.getLogger("weather_grpc_server")
 
 def serve():
     """Start the gRPC Weather server."""
-    server = grpc.server(futures.ThreadPoolExecutor(max_workers=GRPC_MAX_WORKERS ))
-    weather_pb2_grpc.add_WeatherServiceServicer_to_server(
-        WeatherServiceImpl(), server
-    )
+    server = grpc.server(futures.ThreadPoolExecutor(max_workers=GRPC_MAX_WORKERS))
+    weather_pb2_grpc.add_WeatherServiceServicer_to_server(WeatherServiceImpl(), server)
     server.add_insecure_port("[::]:50051")
 
     logger.info("Weather gRPC server starting on port 50051...")
