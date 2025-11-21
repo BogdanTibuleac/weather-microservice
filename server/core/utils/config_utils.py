@@ -1,5 +1,6 @@
 import os
 
+
 def get_env_var(name: str, default: str | None = None) -> str:
     """Fetch an environment variable with optional default."""
     value = os.getenv(name)

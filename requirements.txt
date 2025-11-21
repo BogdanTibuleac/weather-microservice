@@ -2,10 +2,13 @@ fastapi
 isort
 grpcio
 grpcio-tools
-requests
 pydantic
 pymongo
 python-dotenv
 pytest
+pytest-asyncio
+pytest-cov
+httpx
+requests
 uvicorn
 

@@ -1,15 +1,17 @@
-import os
-import logging
 from datetime import datetime, timezone
+import logging
+import os
 from zoneinfo import ZoneInfo
 
 logger = logging.getLogger(__name__)
+
 
 def local_now() -> datetime:
     """Return current local time (naive) based on configured TIMEZONE."""
     tz_name = os.getenv("TIMEZONE", "Europe/Bucharest")
     tz = ZoneInfo(tz_name)
     return datetime.now(tz).replace(tzinfo=None)
+
 
 def to_naive_utc(dt: datetime | None) -> datetime | None:
     """Convert any datetime to naive UTC (tzinfo=None)."""
@@ -18,6 +20,7 @@ def to_naive_utc(dt: datetime | None) -> datetime | None:
     if dt.tzinfo:
         return dt.astimezone(timezone.utc).replace(tzinfo=None)
     return dt
+
 
 def to_naive_utc_from_iso(iso_str: str) -> datetime:
     """
@@ -32,9 +35,9 @@ def to_naive_utc_from_iso(iso_str: str) -> datetime:
     # Convert to UTC and drop tzinfo → naive UTC
     return dt.astimezone(timezone.utc).replace(tzinfo=None)
 
+
 def normalize_and_validate_range(
-    start_time: datetime | None,
-    end_time: datetime | None
+    start_time: datetime | None, end_time: datetime | None
 ) -> tuple[datetime | None, datetime | None]:
     """Normalize and validate start/end times as naive UTC."""
     start, end = to_naive_utc(start_time), to_naive_utc(end_time)
@@ -44,6 +47,7 @@ def normalize_and_validate_range(
         raise ValueError(msg)
     return start, end
 
+
 def _normalize_timestamp(value):
     """Convert any timestamp (string or datetime) to naive UTC."""
     if isinstance(value, str):
@@ -51,4 +55,3 @@ def _normalize_timestamp(value):
     if value.tzinfo:
         return value.astimezone(timezone.utc).replace(tzinfo=None)
     return value
-

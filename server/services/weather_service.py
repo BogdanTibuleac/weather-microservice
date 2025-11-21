@@ -1,18 +1,19 @@
-import logging
 from datetime import datetime, timezone
+import logging
+
 import grpc
 
 from proto.weather_pb2 import (
+    FilterResponse,
     HistoryRecord,
     HistoryResponse,
     WeatherResponse,
-    FilterResponse,
 )
 from server.api import api_client
 from server.core import database
+from server.core.utils.time_utils import _normalize_timestamp, to_naive_utc_from_iso
 from server.models.weather import WeatherRecord
 from server.services.auth_service import validate_api_key
-from server.core.utils.time_utils import to_naive_utc_from_iso, _normalize_timestamp
 
 logger = logging.getLogger(__name__)
 
@@ -53,7 +54,9 @@ class WeatherServiceImpl:
     def GetHistory(self, request, context):
         """Return recent weather records for a given city."""
         try:
-            records = database.get_latest_records(city=request.city, limit=request.limit)
+            records = database.get_latest_records(
+                city=request.city, limit=request.limit
+            )
             history = [
                 HistoryRecord(
                     city=r["city"],
