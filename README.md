@@ -99,6 +99,14 @@ docker logs -f weather_grpc_server
 Example output:
 
 
+![gateway_logs](media/gateway_logs.png)
+
+
+
+![server_logs](media/server_logs.png)
+
+
+
 Logs can also be viewed in real time from **Docker Desktop** or any container monitoring tool.
 Each service exposes its own tagged logger (e.g., `gateway`, `server.core.database`, `server.services.weather_service`) for easy filtering and debugging.
 
@@ -113,6 +121,9 @@ docker compose exec gateway pytest -v
 docker compose exec weather_server pytest -v
 ```
 
+![testing_logs](media/testing_logs.png)
+
+
 Run with **coverage**:
 
 ```bash
@@ -120,11 +131,19 @@ docker compose exec gateway pytest --cov=gateway --cov-report=term-missing -v
 docker compose exec weather_server pytest --cov=server --cov-report=term-missing -v
 ```
 
+![testing_coverage_logs](media/testing_coverage_logs.png)
+
+
 Or test it interactively from the CLI:
 
 ```bash
 docker exec -it weather_grpc_client python client/app.py
 ```
 
+
+![cli_testing](media/cli_testing.png)
+
 ---
+
+
 
