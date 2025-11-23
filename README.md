@@ -86,6 +86,17 @@ Other options:
 
 ---
 
+## 🖥️ CLI to gRPC Server Flow
+
+![cli_seq_diagram](media/cli_seq_diagram.png)
+
+---
+
+## 🔁 Frontend to gRPC Server via REST Gateway
+
+![frontend_seq_diagram](media/frontend_seq_diagram.png)
+
+
 ## 🪵 Viewing Logs
 
 All services log both to files in the `logs/` directory and to their respective container consoles.
@@ -144,6 +155,7 @@ docker exec -it weather_grpc_client python client/app.py
 ![cli_testing](media/cli_testing.png)
 
 ---
+
 
 
 
